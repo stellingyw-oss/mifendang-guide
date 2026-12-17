@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미분당 이용안내 (4개국어)</title>
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110B" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Mifendang guide — order, how to enjoy, free refill, etiquette. English · 日本語 · 中文 · 한국어">
+<style>
+:root{
+  --paper:#FAF7F2;
+  --card:#FFFDF9;
+  --ink:#241A12;
+  --brown:#7A4A21;
+  --gold:#C59B62;
+  --muted:#6E5C4C;
+  --line:rgba(36,26,18,.13);
+  --chili:#A94E2E;
+  --tab-on-bg:#241A12;
+  --tab-on-fg:#FAF7F2;
+  --hair:rgba(197,155,98,.55);
+  --tint:rgba(197,155,98,.10);
+  --sans:"Pretendard","Noto Sans CJK KR","Hiragino Kaku Gothic ProN","Yu Gothic","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --serif:"Hahmlet","Noto Serif CJK KR","Hiragino Mincho ProN","Yu Mincho","Songti SC",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#17110B;
+    --card:#211811;
+    --ink:#F3EADF;
+    --brown:#DDB185;
+    --gold:#C59B62;
+    --muted:#B5A28E;
+    --line:rgba(243,234,223,.15);
+    --chili:#D2734C;
+    --tab-on-bg:#C59B62;
+    --tab-on-fg:#17110B;
+    --hair:rgba(197,155,98,.6);
+    --tint:rgba(197,155,98,.12);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:radial-gradient(120% 55% at 50% 0%,var(--tint),transparent 62%);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  letter-spacing:-0.005em;
+  -webkit-font-smoothing:antialiased;
+}
+.page{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 18px calc(30px + env(safe-area-inset-bottom))}
+
+/* ── brand ───────────────────────────────── */
+.brand{padding:34px 0 16px;text-align:center}
+.seal{
+  width:66px;height:66px;margin:0 auto 14px;border:1px solid var(--gold);border-radius:50%;
+  display:grid;place-items:center;position:relative;color:var(--brown);
+  font-family:var(--serif);font-size:17px;letter-spacing:.02em;
+  background:radial-gradient(circle at 50% 40%,var(--tint),transparent 70%);
+}
+.seal::after{content:"";position:absolute;inset:5px;border:1px solid var(--hair);border-radius:50%;opacity:.55}
+.wordmark{
+  margin:0;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.46em;
+  color:var(--brown);text-indent:.46em;
+}
+
+/* ── language bar ────────────────────────── */
+.langbar{position:sticky;top:0;z-index:20;background:transparent;padding:10px 0 10px;border-bottom:1px solid transparent;transition:background .18s ease}
+.langbar.stuck{background:var(--paper);border-bottom-color:var(--line);box-shadow:0 8px 14px -12px rgba(36,26,18,.45)}
+.tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 1px 2px rgba(36,26,18,.04);
+}
+.tab{
+  appearance:none;border:0;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;
+  min-height:44px;padding:0 2px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .16s ease,color .16s ease;
+}
+.tab:active{opacity:.72}
+.tab[aria-selected="true"]{background:var(--tab-on-bg);color:var(--tab-on-fg)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ── sections ────────────────────────────── */
+.lang{display:none}
+.lang.on{display:block}
+.lang.on .tagline{margin-top:26px}
+.lang[lang="ko"]{word-break:keep-all}
+.lang[lang="ja"]{word-break:auto-phrase;line-break:strict}
+.lang[lang="zh-Hans"]{word-break:auto-phrase}
+.tagline{
+  margin:16px 0 0;font-family:var(--serif);font-size:20.5px;line-height:1.55;
+  text-align:center;color:var(--brown);text-wrap:balance;
+}
+.tagline::after{content:"";display:block;width:34px;height:1px;margin:15px auto 0;background:var(--gold);opacity:.6}
+
+.step{margin:30px 0 0}
+.step-title{display:flex;align-items:center;gap:10px;margin:3px 0 12px}
+.step-title h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-0.012em;line-height:1.35;flex:0 1 auto;min-width:0}
+.step-title h2 .n{font-size:14px;font-weight:700;color:var(--brown);opacity:.85;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-right:5px;vertical-align:2px}
+.step-title .rule{flex:1 1 auto;height:1px;min-width:16px;align-self:center;background:linear-gradient(90deg,var(--hair),rgba(197,155,98,0))}
+.step-title .ic{flex:0 0 auto;color:var(--gold)}
+.ic{width:30px;height:30px;display:block}
+.ic svg{width:100%;height:100%;display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 16px}
+.card > p{margin:0;font-size:15px;line-height:1.75;color:var(--ink)}
+.card > p + p{margin-top:8px}
+
+/* step 2 mini cards */
+.minis{display:grid;gap:9px;margin:0}
+@media (min-width:600px){.minis{grid-template-columns:1fr 1fr}}
+.mini{display:flex;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.mini .ic{flex:0 0 auto;width:33px;height:33px;color:var(--gold);margin-top:0}
+.mini h3{margin:0 0 3px;font-size:15.5px;font-weight:700;line-height:1.5;letter-spacing:-0.01em}
+.mini h3 .n{color:var(--gold);font-variant-numeric:tabular-nums;margin-right:5px}
+.mini p{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+.ratio{display:inline-flex;align-items:center;gap:5px;margin:0 2px;vertical-align:-1px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--chili);display:inline-block}
+.dot.a{background:var(--brown)}
+.colon{font-size:13px;color:var(--muted);font-weight:700;font-style:normal}
+
+.warn{
+  display:flex;gap:10px;margin-top:11px;padding:13px 15px;border-radius:12px;
+  background:var(--tint);font-size:13.5px;line-height:1.6;color:var(--brown);
+}
+.warn .ic{width:19px;height:19px;flex:0 0 auto;margin-top:2px;color:var(--brown);opacity:.8}
+
+/* refill */
+.refill{background:linear-gradient(180deg,var(--tint),transparent 85%);border:1px solid var(--hair)}
+.refill .key{font-weight:700;color:var(--brown)}
+
+/* quiet */
+.quiet .ic{color:var(--gold)}
+
+/* note */
+.note{display:flex;gap:11px;padding:15px 16px;border:1px dashed var(--line);border-radius:14px;background:transparent}
+.note .ic{width:20px;height:20px;flex:0 0 auto;margin-top:2px;color:var(--gold)}
+.note p{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+.note strong{color:var(--ink);font-weight:600}
+
+/* korean phrases */
+.phrases{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.phrase{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.phrase:last-child{border-bottom:0}
+.phrase b{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:0}
+.phrase span{font-size:12.5px;line-height:1.45;color:var(--muted);text-align:right;max-width:57%}
+[data-lang="ko"] .ko-only{display:none}
+
+.tip{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+
+/* footer */
+.foot{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11.5px;letter-spacing:.14em;line-height:1.9}
+.foot .mark{font-family:var(--serif);letter-spacing:.3em;color:var(--brown);font-size:12.5px}
+
+@media (min-width:760px){
+  body{font-size:17px}
+  .card > p{font-size:16px}
+  .mini p{font-size:14.5px}
+  .tagline{font-size:23px}
+  .step-title h2{font-size:21px}
+}
+
+@media print{
+  body{background:#fff;color:#000}
+  body::before{display:none}
+  .langbar{display:none}
+  .card,.mini,.note,.phrases,.refill{border-color:#bbb}
+  .page{max-width:none;padding:0}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-order" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 12h30a2.5 2.5 0 0 1 2.5 2.5v5a3.5 3.5 0 0 0 0 7v5A2.5 2.5 0 0 1 39 34H9a2.5 2.5 0 0 1-2.5-2.5v-5a3.5 3.5 0 0 0 0-7v-5A2.5 2.5 0 0 1 9 12Z"/>
+      <path d="M30 17.5v13" stroke-dasharray="2.6 2.8"/>
+      <path d="M13.5 20h11M13.5 26h11" opacity=".5"/>
+    </symbol>
+    <symbol id="ic-broth" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 22h34c0 9.8-7.6 17.2-17 17.2S7 31.8 7 22Z"/>
+      <path d="M17 44h14"/>
+      <path d="M18 15c0-3.4 3.2-3.6 3.2-7"/>
+      <path d="M28 15c0-3.4 3.2-3.6 3.2-7"/>
+    </symbol>
+    <symbol id="ic-lift" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.5 30h33c0 8.7-7.3 15-16.5 15S7.5 38.7 7.5 30Z"/>
+      <path d="M24 25V7.5"/>
+      <path d="M17 14.5 24 7.5l7 7"/>
+    </symbol>
+    <symbol id="ic-sauce" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 30h17.5c0 5.2-3.9 9-8.75 9S4 35.2 4 30Z"/>
+      <path d="M26.5 30H44c0 5.2-3.9 9-8.75 9S26.5 35.2 26.5 30Z"/>
+      <circle cx="12.75" cy="20.5" r="2.8" fill="currentColor" stroke="none"/>
+      <circle cx="35.25" cy="20.5" r="2.8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="ic-lemon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.5 40.5C7.5 24 20.5 10.5 40.5 8.5c0 19.5-12.5 32-33 32Z"/>
+      <path d="M8 40 31 17"/>
+    </symbol>
+    <symbol id="ic-refill" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7.5 26.5h33c0 9.1-7.3 15.8-16.5 15.8S7.5 35.6 7.5 26.5Z"/>
+      <path d="M24 5.5v12.5M17.75 11.75h12.5"/>
+    </symbol>
+    <symbol id="ic-quiet" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 18h7l9-8v28l-9-8H6z"/>
+      <path d="M28.5 19c2.7 2.8 2.7 7.2 0 10"/>
+      <path d="M34.5 14.5c4.8 5.2 4.8 13.8 0 19" opacity=".38"/>
+    </symbol>
+    <symbol id="ic-info" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="24" cy="24" r="16"/>
+      <path d="M24 22.5v10.5"/>
+      <path d="M24 16.2v.4"/>
+    </symbol>
+    <symbol id="ic-ask" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 12h28a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H23l-9 7.5V31h-4a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z"/>
+      <path d="M17 21.5h.2M24 21.5h.2M31 21.5h.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <header class="brand">
+    <div class="seal" aria-hidden="true">米粉堂</div>
+    <p class="wordmark">미분당</p>
+  </header>
+
+  <div class="langbar" id="langbar">
+    <div class="tabs" role="tablist" aria-label="Language">
+      <button class="tab" role="tab" data-lang="en" id="tab-en" aria-controls="lang-en" aria-selected="true">English</button>
+      <button class="tab" role="tab" data-lang="ja" id="tab-ja" aria-controls="lang-ja" aria-selected="false">日本語</button>
+      <button class="tab" role="tab" data-lang="zh" id="tab-zh" aria-controls="lang-zh" aria-selected="false">中文</button>
+      <button class="tab" role="tab" data-lang="ko" id="tab-ko" aria-controls="lang-ko" aria-selected="false">한국어</button>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ══════════ ENGLISH ══════════ -->
+    <section class="lang on" id="lang-en" data-lang="en" lang="en">
+      <p class="tagline">A quiet, warm bowl of Vietnamese pho</p>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">01</span> How to order</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-order"/></svg></span>
+        </div>
+        <div class="card">
+          <p>Choose your dish and pay at the kiosk at the entrance. The screen can be switched to English, 日本語 or 中文. Then hand the printed ticket to our staff and take a seat.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">02</span> How to enjoy it</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-broth"/></svg></span>
+        </div>
+        <div class="minis">
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-broth"/></svg></span>
+            <div>
+              <h3><span class="n">1</span>Taste the broth first</h3>
+              <p>As soon as it arrives, take one spoonful of the warm broth. It is the base of everything in the bowl.</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-lift"/></svg></span>
+            <div>
+              <h3><span class="n">2</span>Lift the sprouts up</h3>
+              <p>Bean sprouts are hiding under the noodles. Lift them to the top and let the heat soften them for a moment.</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-sauce"/></svg></span>
+            <div>
+              <h3><span class="n">3</span>Dip it, don’t pour it</h3>
+              <p>On the small plate, put hoisin sauce (sweet) and chili sauce (spicy) at about
+                <span class="ratio" aria-label="2 to 1"><i class="dot a"></i><i class="dot a"></i><b class="colon">:</b><i class="dot"></i></span>
+                and dip the noodles and beef. Please don’t pour the sauce into the bowl.</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-lemon"/></svg></span>
+            <div>
+              <h3><span class="n">4</span>Finish with the garnishes</h3>
+              <p>Pickled onion, chili and lemon are there to adjust the taste. If you would like cilantro, just ask our staff.</p>
+            </div>
+          </div>
+        </div>
+        <div class="warn">
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-info"/></svg></span>
+          <span>Pouring sauce into the bowl hides the flavour of the broth itself. Dip, and the soup stays clear to the last spoonful.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">03</span> Free refill</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-refill"/></svg></span>
+        </div>
+        <div class="card refill">
+          <p><span class="key">With one menu per person,</span> extra noodles, bean sprouts and broth are free. Please ask our staff.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">04</span> A quiet table</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-quiet"/></svg></span>
+        </div>
+        <div class="card quiet">
+          <p>Mifendang is a quiet place where you can eat comfortably on your own. Please keep conversations and phone calls low.</p>
+        </div>
+      </div>
+
+      <div class="step tip ko-only">
+        <div class="step-title">
+          <h2>Say it in Korean</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-ask"/></svg></span>
+        </div>
+        <div class="phrases">
+          <div class="phrase"><b lang="ko">면 추가해 주세요</b><span>More noodles, please</span></div>
+          <div class="phrase"><b lang="ko">육수 추가해 주세요</b><span>More broth, please</span></div>
+          <div class="phrase"><b lang="ko">숙주 추가해 주세요</b><span>More bean sprouts, please</span></div>
+          <div class="phrase"><b lang="ko">고수 주세요</b><span>Cilantro, please</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="note">
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-info"/></svg></span>
+          <p><strong>Good to know.</strong> The broth is made with beef (brisket, chuck flap and tendon). No peanuts or tree nuts are used. Cilantro is served separately, only when you ask for it.</p>
+        </div>
+      </div>
+
+      <p class="foot"><span class="mark">米粉堂 · 미분당</span><br>MIFENDANG</p>
+    </section>
+
+    <!-- ══════════ 日本語 ══════════ -->
+    <section class="lang" id="lang-ja" data-lang="ja" lang="ja">
+      <p class="tagline">静かで、あたたかい一杯のベトナム・フォー</p>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">01</span> ご注文の流れ</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-order"/></svg></span>
+        </div>
+        <div class="card">
+          <p>入口のキオスク（券売機）でメニューを選び、お会計をしてください。画面は日本語・English・中文に切り替えられます。出てきた食券をスタッフにお渡しのうえ、お席へどうぞ。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">02</span> おいしく召し上がるために</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-broth"/></svg></span>
+        </div>
+        <div class="minis">
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-broth"/></svg></span>
+            <div>
+              <h3><span class="n">1</span>まずスープをひと口</h3>
+              <p>運ばれてきたら、まず温かいスープをひと口。この一杯の土台になる味です。</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-lift"/></svg></span>
+            <div>
+              <h3><span class="n">2</span>もやしを上へ</h3>
+              <p>もやしは麺の下に隠れています。上に上げて、余熱でさっと火を通してください。</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-sauce"/></svg></span>
+            <div>
+              <h3><span class="n">3</span>かけるのではなく、つけて</h3>
+              <p>小皿にホイシンソース（甘め）とチリソース（辛め）を
+                <span class="ratio" aria-label="2 対 1"><i class="dot a"></i><i class="dot a"></i><b class="colon">:</b><i class="dot"></i></span>
+                くらいに取り、麺と牛肉をつけていただきます。器に直接かけないでください。</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-lemon"/></svg></span>
+            <div>
+              <h3><span class="n">4</span>薬味で仕上げ</h3>
+              <p>漬け玉ねぎ・唐辛子・レモンでお好みに調整してください。パクチーが必要な方はスタッフにお声がけください。</p>
+            </div>
+          </div>
+        </div>
+        <div class="warn">
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-info"/></svg></span>
+          <span>ソースを器に入れると、スープ本来の味が隠れてしまいます。つけて食べれば、最後のひと口までスープが澄んだままです。</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">03</span> おかわり無料</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-refill"/></svg></span>
+        </div>
+        <div class="card refill">
+          <p><span class="key">お一人様1メニューのご注文で、</span>麺・もやし・スープのおかわりが無料です。スタッフにお申し付けください。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">04</span> 静かなお席で</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-quiet"/></svg></span>
+        </div>
+        <div class="card quiet">
+          <p>米粉堂は、お一人でも気兼ねなくお食事を楽しめる静かな空間です。大きな声での会話や通話はお控えください。</p>
+        </div>
+      </div>
+
+      <div class="step tip ko-only">
+        <div class="step-title">
+          <h2>韓国語で伝える</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-ask"/></svg></span>
+        </div>
+        <div class="phrases">
+          <div class="phrase"><b lang="ko">면 추가해 주세요</b><span>麺のおかわりをお願いします</span></div>
+          <div class="phrase"><b lang="ko">육수 추가해 주세요</b><span>スープのおかわりをお願いします</span></div>
+          <div class="phrase"><b lang="ko">숙주 추가해 주세요</b><span>もやしのおかわりをお願いします</span></div>
+          <div class="phrase"><b lang="ko">고수 주세요</b><span>パクチーをお願いします</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="note">
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-info"/></svg></span>
+          <p><strong>ご案内。</strong>スープは牛肉（バラ・肩ロース・すじ）から取っています。ピーナッツ・ナッツ類は使用していません。パクチーはご希望の方にのみ、別添えでお出しします。</p>
+        </div>
+      </div>
+
+      <p class="foot"><span class="mark">米粉堂 · 미분당</span><br>MIFENDANG</p>
+    </section>
+
+    <!-- ══════════ 中文 ══════════ -->
+    <section class="lang" id="lang-zh" data-lang="zh" lang="zh-Hans">
+      <p class="tagline">一碗安静而温暖的越南米粉</p>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">01</span> 点餐方式</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-order"/></svg></span>
+        </div>
+        <div class="card">
+          <p>请在门口的自助点餐机选择菜品并付款。点餐机屏幕可切换中文、English、日本語。请将打印出的餐券交给店员，然后入座。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">02</span> 好吃的吃法</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-broth"/></svg></span>
+        </div>
+        <div class="minis">
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-broth"/></svg></span>
+            <div>
+              <h3><span class="n">1</span>先喝一口汤</h3>
+              <p>米粉上桌后，先喝一口热汤。这是整碗味道的基础。</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-lift"/></svg></span>
+            <div>
+              <h3><span class="n">2</span>把豆芽翻上来</h3>
+              <p>豆芽藏在米粉下面。请把它翻到上面，用余温稍微烫熟。</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-sauce"/></svg></span>
+            <div>
+              <h3><span class="n">3</span>蘸着吃，不要倒进去</h3>
+              <p>在小碟里按约
+                <span class="ratio" aria-label="2 比 1"><i class="dot a"></i><i class="dot a"></i><b class="colon">:</b><i class="dot"></i></span>
+                的比例调上海鲜酱（甜）和辣椒酱（辣），用米粉和牛肉蘸着吃。请勿直接把酱倒进碗里。</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-lemon"/></svg></span>
+            <div>
+              <h3><span class="n">4</span>用小菜调味</h3>
+              <p>腌洋葱、辣椒和柠檬可按口味添加。需要香菜请告诉店员。</p>
+            </div>
+          </div>
+        </div>
+        <div class="warn">
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-info"/></svg></span>
+          <span>把酱倒进碗里，就尝不到汤本身的鲜味了。蘸着吃，汤能一直清到最后一口。</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">03</span> 免费加料</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-refill"/></svg></span>
+        </div>
+        <div class="card refill">
+          <p><span class="key">每位点一份餐品，</span>米粉、豆芽、汤可免费续加。请告诉店员。</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">04</span> 安静的餐桌</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-quiet"/></svg></span>
+        </div>
+        <div class="card quiet">
+          <p>米粉堂是一个可以一个人安静用餐的空间。请避免大声交谈或通话。</p>
+        </div>
+      </div>
+
+      <div class="step tip ko-only">
+        <div class="step-title">
+          <h2>用韩语说</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-ask"/></svg></span>
+        </div>
+        <div class="phrases">
+          <div class="phrase"><b lang="ko">면 추가해 주세요</b><span>请再加一份米粉</span></div>
+          <div class="phrase"><b lang="ko">육수 추가해 주세요</b><span>请再加一份汤</span></div>
+          <div class="phrase"><b lang="ko">숙주 추가해 주세요</b><span>请再加一份豆芽</span></div>
+          <div class="phrase"><b lang="ko">고수 주세요</b><span>请给我香菜</span></div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="note">
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-info"/></svg></span>
+          <p><strong>请留意。</strong>汤底以牛肉（牛腩、牛胸腹、牛筋）熬制。不含花生及坚果类。香菜按需单独提供。</p>
+        </div>
+      </div>
+
+      <p class="foot"><span class="mark">米粉堂 · 미분당</span><br>MIFENDANG</p>
+    </section>
+
+    <!-- ══════════ 한국어 ══════════ -->
+    <section class="lang" id="lang-ko" data-lang="ko" lang="ko">
+      <p class="tagline">조용하고 따뜻한 한 그릇의 베트남 쌀국수</p>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">01</span> 주문 방법</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-order"/></svg></span>
+        </div>
+        <div class="card">
+          <p>입구 키오스크에서 메뉴를 고르고 결제해 주세요. 화면은 English · 日本語 · 中文으로 바꿀 수 있습니다. 출력된 식권을 직원에게 전달하고 자리에 앉아 주세요.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">02</span> 맛있게 먹는 법</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-broth"/></svg></span>
+        </div>
+        <div class="minis">
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-broth"/></svg></span>
+            <div>
+              <h3><span class="n">1</span>육수 먼저 한 모금</h3>
+              <p>나오자마자 따뜻한 육수를 먼저 맛보세요. 이 한 그릇의 기본이 되는 맛입니다.</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-lift"/></svg></span>
+            <div>
+              <h3><span class="n">2</span>숙주를 위로</h3>
+              <p>숙주는 면 아래에 숨어 있습니다. 위로 올려 잠깐 익혀 주세요.</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-sauce"/></svg></span>
+            <div>
+              <h3><span class="n">3</span>찍어서, 붓지 말고</h3>
+              <p>접시에 해선장(달콤)과 칠리소스(매콤)를
+                <span class="ratio" aria-label="2 대 1"><i class="dot a"></i><i class="dot a"></i><b class="colon">:</b><i class="dot"></i></span>
+                정도로 덜어 면과 소고기를 찍어 드세요. 그릇에 소스를 바로 붓지 마세요.</p>
+            </div>
+          </div>
+          <div class="mini">
+            <span class="ic" aria-hidden="true"><svg><use href="#ic-lemon"/></svg></span>
+            <div>
+              <h3><span class="n">4</span>곁들여 마무리</h3>
+              <p>절인 양파·고추·레몬으로 기호에 맞게 조절하세요. 고수가 필요하면 직원에게 말씀해 주세요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="warn">
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-info"/></svg></span>
+          <span>그릇에 소스를 부으면 육수 본연의 맛이 가려집니다. 찍어 드시면 마지막 숟가락까지 국물이 맑습니다.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">03</span> 면·숙주·육수 추가</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-refill"/></svg></span>
+        </div>
+        <div class="card refill">
+          <p><span class="key">1인 1메뉴 주문 시</span> 면·숙주·육수 추가가 무료입니다. 직원에게 말씀해 주세요.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <h2><span class="n">04</span> 조용한 식사</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-quiet"/></svg></span>
+        </div>
+        <div class="card quiet">
+          <p>미분당은 혼자서도 편안히 식사할 수 있는 조용한 공간입니다. 큰 소리의 대화나 통화는 삼가 주세요.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="note">
+          <span class="ic" aria-hidden="true"><svg><use href="#ic-info"/></svg></span>
+          <p><strong>알레르기·원산지 참고.</strong> 소고기(양지·차돌·힘줄) 육수 기반입니다. 땅콩·견과류는 사용하지 않습니다. 고수는 요청하실 때 별도로 제공합니다.</p>
+        </div>
+      </div>
+
+      <p class="foot"><span class="mark">米粉堂 · 미분당</span><br>MIFENDANG</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var LANGS = ['en','ja','zh','ko'];
+  var KEY = 'mfd-guide-lang';
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.lang'));
+  var bar = document.getElementById('langbar');
+
+  function detect(){
+    try{
+      var saved = sessionStorage.getItem(KEY);
+      if(saved && LANGS.indexOf(saved) !== -1) return saved;
+    }catch(e){}
+    try{
+      var q = new URLSearchParams(location.search).get('lang');
+      if(q){
+        q = q.toLowerCase();
+        if(q.indexOf('ko') === 0) return 'ko';
+        if(q.indexOf('ja') === 0) return 'ja';
+        if(q.indexOf('zh') === 0 || q.indexOf('cn') === 0) return 'zh';
+        if(q.indexOf('en') === 0) return 'en';
+      }
+    }catch(e){}
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    n = String(n).toLowerCase();
+    if(n.indexOf('ko') === 0) return 'ko';
+    if(n.indexOf('ja') === 0) return 'ja';
+    if(n.indexOf('zh') === 0) return 'zh';
+    return 'en';
+  }
+
+  function setLang(l, remember){
+    if(LANGS.indexOf(l) === -1) l = 'en';
+    sections.forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-lang') === l); });
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-lang') === l;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    document.documentElement.lang = (l === 'zh') ? 'zh-Hans' : l;
+    if(remember !== false){
+      try{ sessionStorage.setItem(KEY, l); }catch(e){}
+    }
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ setLang(t.getAttribute('data-lang')); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+      if(!d) return;
+      e.preventDefault();
+      var next = tabs[(i + d + tabs.length) % tabs.length];
+      next.focus();
+      setLang(next.getAttribute('data-lang'));
+    });
+  });
+
+  // hairline under the bar only while it is stuck to the top
+  if('IntersectionObserver' in window){
+    var sentinel = document.createElement('div');
+    sentinel.style.height = '1px';
+    bar.parentNode.insertBefore(sentinel, bar);
+    new IntersectionObserver(function(entries){
+      bar.classList.toggle('stuck', !entries[0].isIntersecting);
+    }, { rootMargin: '-1px 0px 0px 0px' }).observe(sentinel);
+  }
+
+  setLang(detect(), false);
+})();
+</script>
+</body>
+</html>
